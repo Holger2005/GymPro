@@ -1,20 +1,39 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import ChestDetailScreen from './src/screens/ChestDetailScreen'
+import DrawerNavigator from './src/navigators/DrawerNavigator';
+export type RootStackParamList = {
+  MainDrawer: undefined;
+  ChestDetail: undefined;
+};
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer >
+      <Stack.Navigator initialRouteName='MainDrawer'>
+        <Stack.Screen
+        name="MainDrawer"
+        component={DrawerNavigator}
+        options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="ChestDetail"
+          component={ChestDetailScreen}
+          options={{
+            headerShown: true,
+            title: 'DETALLE DE RUTINA',
+            headerStyle: {
+              backgroundColor: '#1D3557',
+            },
+            headerTintColor: '#F2F2F2',
+          }}
+        />
+        
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+
