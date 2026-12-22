@@ -23,7 +23,7 @@ export default function DrawerNavigator() {
             <Drawer.Screen
             name='Panel'
             component={TagNavigator}
-            options={{title: 'MI ENTRENAMIENTO', drawerIcon: ({ color, size }) => (
+            options={{title: 'MI ENTRENAMIENTO GYMPRO - HOLGER ORDOÑEZ', drawerIcon: ({ color, size }) => (
             <Ionicons name="barbell" size={size} color={color} />)}}
             />
             <Drawer.Screen

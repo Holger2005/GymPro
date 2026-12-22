@@ -1,4 +1,4 @@
-import { TouchableOpacity, Text, View, StyleSheet} from 'react-native';
+import { TouchableOpacity, Text, View, StyleSheet,Alert} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function RoutineListScree({ navigation }: any) {
@@ -11,6 +11,13 @@ export default function RoutineListScree({ navigation }: any) {
                     onPress={() => navigation.navigate('ChestDetail')}
                 >
                     <Text style={styles.buttonText}>Ver rutina de pecho</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                    style={styles.button}
+                    onPress={() => Alert.alert('Has entrado a la rutina de entrenamiento')}
+                >
+                    <Text style={styles.buttonText}>Exito</Text>
                 </TouchableOpacity>
             </View>
         </SafeAreaView>
